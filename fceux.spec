@@ -1,36 +1,36 @@
 %global giturl https://github.com/TASVideos/fceux.git
-%global commit 34eb7601c415b81901fd02afbd5cfdc84b5047ac
+%global commit 8cdbeeb248f5a13aa97a58b4a0437ae13fb6aea8
 
 Name:           fceux
-Version:        2.6.6
-Release:        16%{?dist}
+Version:        2.7.0
+Release:        1%{?dist}
 Summary:        A cross platform, NTSC and PAL Famicom/NES emulator
 
 License:        GPLv2+
 URL:            http://fceux.com/
-Source:         https://github.com/TASEmulators/fceux/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Patch0:         gcc13.patch
-# Added feature macro __FCEU_X86_TSC_ENABLE to enable usage of the X86 TSC
-# https://github.com/TASEmulators/fceux/issues/663
-Patch1:         fceux-2.6.6-timestamp-nonx86.patch
-# Add cmath include
-Patch2:         fceux-2.6.6-gcc15.patch
-# Based on https://github.com/TASEmulators/fceux/pull/850
-Patch3:         ffmpeg9.patch
+Source:         https://github.com/TASEmulators/fceux/archive/%{name}-%{version}.tar.gz
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
-BuildRequires:  SDL2-devel
-BuildRequires:  qt5-qtbase-devel
-BuildRequires:  compat-lua-devel
-%if 0%{?rhel}
-BuildRequires:  minizip-devel
-%else
-BuildRequires:  minizip-compat-devel
-%endif
-BuildRequires:  x264-devel
-BuildRequires:  x265-devel
-BuildRequires:  ffmpeg-devel
+BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(Qt6OpenGLWidgets)
+BuildRequires:  pkgconfig(Qt6Network)
+BuildRequires:  pkgconfig(Qt6Qml)
+BuildRequires:  pkgconfig(Qt6UiTools)
+BuildRequires:  pkgconfig(Qt6Qml)
+BuildRequires:  pkgconfig(opengl)
+BuildRequires:  pkgconfig(zlib)
+BuildRequires:  pkgconfig(minizip)
+BuildRequires:  pkgconfig(libarchive)
+BuildRequires:  pkgconfig(x264)
+BuildRequires:  pkgconfig(x265)
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavutil)
+BuildRequires:  pkgconfig(libswresample)
+BuildRequires:  pkgconfig(libswscale)
+BuildRequires:  pkgconfig(sdl2)
+BuildRequires:  pkgconfig(lua-5.1)
 BuildRequires:  desktop-file-utils
 Requires:       hicolor-icon-theme
 
@@ -54,7 +54,7 @@ Scripters, and the Tool-Assisted Speedrun Community.
 
 
 %prep
-%autosetup -p1
+%autosetup -n %{name}-%{name}-%{version}
 
 # Remove attic directories
 find . -name 'attic' -type d -prune -exec rm -rf {} \;
@@ -87,7 +87,7 @@ sed -i -r 's!(GIT_REV=).+!\1"%{commit}"!' scripts/genGitHdr.sh
 
 
 %build
-%cmake
+%cmake -DGLVND=1
 %cmake_build
 
 
@@ -121,6 +121,9 @@ desktop-file-validate \
 
 
 %changelog
+* Fri Nov 20 2026 Andrea Musuruane <musuruan@gmail.com> - 2.7.0-1
+- Updated to new upstream release
+
 * Sat Aug 22 2026 Leigh Scott <leigh123linux@gmail.com> - 2.6.6-16
 - Rebuild for new ffmpeg
 
