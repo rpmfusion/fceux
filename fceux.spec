@@ -1,14 +1,14 @@
 %global giturl https://github.com/TASVideos/fceux.git
-%global commit 8cdbeeb248f5a13aa97a58b4a0437ae13fb6aea8
+%global commit c40fcf6319cf5e03cf39e4295e553045e695c22c
 
 Name:           fceux
-Version:        2.7.0
+Version:        2.8.0
 Release:        1%{?dist}
 Summary:        A cross platform, NTSC and PAL Famicom/NES emulator
 
 License:        GPLv2+
 URL:            http://fceux.com/
-Source:         https://github.com/TASEmulators/fceux/archive/%{name}-%{version}.tar.gz
+Source:         https://github.com/TASEmulators/fceux/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
@@ -54,7 +54,7 @@ Scripters, and the Tool-Assisted Speedrun Community.
 
 
 %prep
-%autosetup -n %{name}-%{name}-%{version}
+%autosetup
 
 # Remove attic directories
 find . -name 'attic' -type d -prune -exec rm -rf {} \;
@@ -87,7 +87,7 @@ sed -i -r 's!(GIT_REV=).+!\1"%{commit}"!' scripts/genGitHdr.sh
 
 
 %build
-%cmake -DGLVND=1
+%cmake -DGLVND=1 -DRETRO_ACHIEVEMENTS=OFF
 %cmake_build
 
 
@@ -115,12 +115,15 @@ desktop-file-validate \
 %exclude %{_datadir}/pixmaps/%{name}1.png
 %{_mandir}/man6/%{name}.6*
 %exclude %{_mandir}/man6/%{name}-net-server.6*
-%doc changelog.txt NewPPUtests.txt README TODO-SDL
+%doc changelog.txt NewPPUtests.txt README
 %doc documentation/{cheat.html,faq,todo,TODO-PROJECT,Videolog.txt}
 %license COPYING
 
 
 %changelog
+* Mon Nov 23 2026 Andrea Musuruane <musuruan@gmail.com> - 2.8.0-1
+- Updated to new upstream release
+
 * Fri Nov 20 2026 Andrea Musuruane <musuruan@gmail.com> - 2.7.0-1
 - Updated to new upstream release
 
