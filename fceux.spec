@@ -3,7 +3,7 @@
 
 Name:           fceux
 Version:        2.8.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A cross platform, NTSC and PAL Famicom/NES emulator
 
 License:        GPLv2+
@@ -121,6 +121,9 @@ desktop-file-validate \
 
 
 %changelog
+* Fri Dec 18 2026 Leigh Scott <leigh123linux@gmail.com> - 2.8.0-2
+- Rebuild for x265
+
 * Mon Nov 23 2026 Andrea Musuruane <musuruan@gmail.com> - 2.8.0-1
 - Updated to new upstream release
 
