@@ -1,0 +1,24 @@
+--- a/src/drivers/Qt/AviRecord.cpp
++++ b/src/drivers/Qt/AviRecord.cpp
+@@ -50,4 +50,21 @@
+ 
+ #ifdef _USE_X264
++// x265 >= 4.1 declares its own PIC_STRUCT_* enumerators; rename x264's to avoid clashes
++#define PIC_STRUCT_AUTO              X264_PIC_STRUCT_AUTO
++#define PIC_STRUCT_PROGRESSIVE       X264_PIC_STRUCT_PROGRESSIVE
++#define PIC_STRUCT_TOP_BOTTOM        X264_PIC_STRUCT_TOP_BOTTOM
++#define PIC_STRUCT_BOTTOM_TOP        X264_PIC_STRUCT_BOTTOM_TOP
++#define PIC_STRUCT_TOP_BOTTOM_TOP    X264_PIC_STRUCT_TOP_BOTTOM_TOP
++#define PIC_STRUCT_BOTTOM_TOP_BOTTOM X264_PIC_STRUCT_BOTTOM_TOP_BOTTOM
++#define PIC_STRUCT_DOUBLE            X264_PIC_STRUCT_DOUBLE
++#define PIC_STRUCT_TRIPLE            X264_PIC_STRUCT_TRIPLE
+ #include "x264.h"
++#undef PIC_STRUCT_AUTO
++#undef PIC_STRUCT_PROGRESSIVE
++#undef PIC_STRUCT_TOP_BOTTOM
++#undef PIC_STRUCT_BOTTOM_TOP
++#undef PIC_STRUCT_TOP_BOTTOM_TOP
++#undef PIC_STRUCT_BOTTOM_TOP_BOTTOM
++#undef PIC_STRUCT_DOUBLE
++#undef PIC_STRUCT_TRIPLE
+ #endif

@@ -9,6 +9,7 @@ Summary:        A cross platform, NTSC and PAL Famicom/NES emulator
 License:        GPLv2+
 URL:            http://fceux.com/
 Source:         https://github.com/TASEmulators/fceux/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Patch0:         fix-x264-x265-pic_struct.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
@@ -54,7 +55,7 @@ Scripters, and the Tool-Assisted Speedrun Community.
 
 
 %prep
-%autosetup
+%autosetup -p1
 
 # Remove attic directories
 find . -name 'attic' -type d -prune -exec rm -rf {} \;
