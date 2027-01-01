@@ -1,9 +1,9 @@
 %global giturl https://github.com/TASVideos/fceux.git
-%global commit c40fcf6319cf5e03cf39e4295e553045e695c22c
+%global commit 96a1db9b98e553a8514a1d63c1bcf8ae8bb7c1e8
 
 Name:           fceux
-Version:        2.8.0
-Release:        2%{?dist}
+Version:        2.8.1
+Release:        1%{?dist}
 Summary:        A cross platform, NTSC and PAL Famicom/NES emulator
 
 License:        GPLv2+
@@ -57,9 +57,6 @@ Scripters, and the Tool-Assisted Speedrun Community.
 %prep
 %autosetup -p1
 
-# Remove attic directories
-find . -name 'attic' -type d -prune -exec rm -rf {} \;
-
 # Remove Visual Studio directory
 rm -rf vc
 
@@ -111,17 +108,23 @@ desktop-file-validate \
 %files
 %{_bindir}/%{name}
 %{_datadir}/%{name}
+%exclude %{_datadir}/%{name}/*.chm
+%exclude %{_datadir}/%{name}/*.dll
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 %exclude %{_datadir}/pixmaps/%{name}1.png
 %{_mandir}/man6/%{name}.6*
 %exclude %{_mandir}/man6/%{name}-net-server.6*
+%{_pkgdocdir}/qt-guide/
 %doc changelog.txt NewPPUtests.txt README
 %doc documentation/{cheat.html,faq,todo,TODO-PROJECT,Videolog.txt}
 %license COPYING
 
 
 %changelog
+* Wed Dec 30 2026 Andrea Musuruane <musuruan@gmail.com> - 2.8.1-1
+- Updated to new upstream release
+
 * Fri Dec 18 2026 Leigh Scott <leigh123linux@gmail.com> - 2.8.0-2
 - Rebuild for x265
 
